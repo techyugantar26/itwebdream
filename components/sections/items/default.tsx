@@ -22,6 +22,7 @@ interface ItemProps {
 interface ItemsProps {
   title?: string;
   items?: ItemProps[] | false;
+  footer?: ReactNode;
   className?: string;
 }
 
@@ -71,6 +72,7 @@ const DEFAULT_ITEMS: ItemProps[] = [
 export default function Items({
   title = "Everything you need. Nothing you don't.",
   items = DEFAULT_ITEMS,
+  footer,
   className,
 }: ItemsProps) {
   return (
@@ -92,6 +94,7 @@ export default function Items({
             ))}
           </div>
         )}
+        {footer}
       </div>
     </Section>
   );

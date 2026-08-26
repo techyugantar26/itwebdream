@@ -16,6 +16,7 @@ import {
 } from "../../ui/navbar";
 import Navigation from "../../ui/navigation";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "../../ui/sheet";
+import { ThemeToggle } from "../../ui/theme-toggle";
 
 interface NavbarLink {
   text: string;
@@ -39,6 +40,7 @@ interface NavbarProps {
   actions?: NavbarActionProps[];
   showNavigation?: boolean;
   customNavigation?: ReactNode;
+  showModeToggle?: boolean;
   className?: string;
 }
 
@@ -62,6 +64,7 @@ export default function Navbar({
   ],
   showNavigation = true,
   customNavigation,
+  showModeToggle = false,
   className,
 }: NavbarProps) {
   return (
@@ -103,6 +106,7 @@ export default function Navbar({
                 </a>
               ),
             )}
+            {showModeToggle && <ThemeToggle />}
             <Sheet>
               <SheetTrigger asChild>
                 <Button

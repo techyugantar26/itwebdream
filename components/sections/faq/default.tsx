@@ -9,6 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../../ui/accordion";
+import { RevealItem, Stagger } from "../../ui/reveal";
 import { Section } from "../../ui/section";
 
 interface FAQItemProps {
@@ -151,24 +152,25 @@ export default function FAQ({
 }: FAQProps) {
   return (
     <Section className={className}>
-      <div className="max-w-container mx-auto flex flex-col items-center gap-8">
-        <h2 className="text-center text-3xl font-semibold sm:text-5xl">
-          {title}
-        </h2>
+      <Stagger className="max-w-container mx-auto flex flex-col items-center gap-8">
+        <RevealItem asChild>
+          <h2 className="text-center text-3xl font-semibold sm:text-5xl">
+            {title}
+          </h2>
+        </RevealItem>
         {items !== false && items.length > 0 && (
           <Accordion type="single" collapsible className="w-full max-w-[800px]">
             {items.map((item, index) => (
-              <AccordionItem
-                key={item.value ?? item.question}
-                value={item.value || `item-${index + 1}`}
-              >
-                <AccordionTrigger>{item.question}</AccordionTrigger>
-                <AccordionContent>{item.answer}</AccordionContent>
-              </AccordionItem>
+              <RevealItem key={item.value ?? item.question} asChild>
+                <AccordionItem value={item.value || `item-${index + 1}`}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent>{item.answer}</AccordionContent>
+                </AccordionItem>
+              </RevealItem>
             ))}
           </Accordion>
         )}
-      </div>
+      </Stagger>
     </Section>
   );
 }

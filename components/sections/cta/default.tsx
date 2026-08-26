@@ -1,8 +1,10 @@
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+import { BorderBeam } from "../../ui/border-beam";
 import Glow from "../../ui/glow";
 import { LinkButton, type LinkButtonProps } from "../../ui/link-button";
+import { RevealItem, Stagger } from "../../ui/reveal";
 import { Section } from "../../ui/section";
 
 interface CTAButtonProps extends Omit<LinkButtonProps, "children"> {
@@ -30,12 +32,15 @@ export default function CTA({
 }: CTAProps) {
   return (
     <Section className={cn("group relative overflow-hidden", className)}>
-      <div className="max-w-container relative z-10 mx-auto flex flex-col items-center gap-6 text-center sm:gap-8">
-        <h2 className="max-w-[640px] text-3xl leading-tight font-semibold sm:text-5xl sm:leading-tight">
-          {title}
-        </h2>
+      <BorderBeam size={160} duration={12} borderWidth={1.5} />
+      <Stagger className="max-w-container relative z-10 mx-auto flex flex-col items-center gap-6 text-center sm:gap-8">
+        <RevealItem asChild>
+          <h2 className="max-w-[640px] text-3xl leading-tight font-semibold sm:text-5xl sm:leading-tight">
+            {title}
+          </h2>
+        </RevealItem>
         {buttons !== false && buttons.length > 0 && (
-          <div className="flex justify-center gap-4">
+          <RevealItem className="flex justify-center gap-4">
             {buttons.map((button) => (
               <LinkButton
                 key={`${button.href}-${button.text}`}
@@ -48,9 +53,9 @@ export default function CTA({
                 {button.text}
               </LinkButton>
             ))}
-          </div>
+          </RevealItem>
         )}
-      </div>
+      </Stagger>
       <div className="absolute top-0 left-0 h-full w-full translate-y-[1rem] opacity-80 transition-all duration-500 ease-in-out group-hover:translate-y-[-2rem] group-hover:opacity-100">
         <Glow variant="bottom" />
       </div>
